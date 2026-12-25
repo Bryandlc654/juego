@@ -9,7 +9,7 @@ button:focus-visible { outline: 3px solid #2a2140; outline-offset: 3px }
 .principal { background: #2a2140; color: #fffaf0; font-size: 1.35rem; padding: 12px 48px }
 .principal:hover { background: #43346a }
 
-#cargando, #titulo, #hud, .utiles, #tactiles, #pausa, #resultados { display: none }
+#cargando, #titulo, #hud, .utiles, #tactiles, #pausa, #resultados, #lobby, #cuadrantes { display: none }
 body:not(.listo) #cargando { display: block; position: fixed; inset: 45% 0 auto; text-align: center; font-weight: 700; font-size: 1.3rem; z-index: 3 }
 
 body.listo[data-fase=titulo] #titulo { display: flex; flex-direction: column; justify-content: space-between; position: fixed; inset: 0; pointer-events: none; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)) }
@@ -74,7 +74,56 @@ th i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; mar
 .botones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
 .botones .principal { padding-inline: 28px; font-size: 1.15rem }
 
+/* ---------- Multijugador local: lobby y cuadrantes ---------- */
+body.listo[data-fase=titulo].en-lobby #lobby { display: grid; gap: 10px; justify-items: center; z-index: 2; width: min(94vw, 640px); }
+body.en-lobby #titulo .pie { display: none; }
+.lobby-acceso { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; align-items: center; width: 100% }
+.qr-caja { background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 2px 0 #2a214022, inset 0 0 0 2px #2a214012 }
+#lobby-qr { position: static; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: 8px; background: #fff }
+.qr-datos { display: grid; gap: 8px; justify-items: center; min-width: 0 }
+.lobby-ips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
+.lobby-ips button { padding: 4px 10px; min-height: 34px; min-width: 0; font-size: .76rem; border-radius: 99px; box-shadow: 0 0 0 2px #2a214022 }
+.lobby-ips button[aria-pressed=true] { background: #ffd23f; box-shadow: 0 0 0 2px #2a2140 }
+@media (max-width: 560px) {
+  .lobby-acceso { grid-template-columns: 1fr }
+  .qr-caja { width: 170px; justify-self: center }
+}
+.lobby-nota { font-size: .88rem; font-weight: 600; text-align: center; color: #4a3f63 }
+.lobby-url { font-family: ui-monospace, Consolas, monospace; font-size: .88rem; font-weight: 700; background: #2a2140; color: #fffaf0; border-radius: 10px; padding: 8px 12px; word-break: break-all; white-space: pre-line; user-select: all; -webkit-user-select: all; text-align: center }
+.ayuda code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; background: #2a21401a; border-radius: 4px; padding: 0 4px }
+.lobby-niveles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+.lobby-niveles button { display: grid; min-width: 132px; padding-block: 5px }
+.lobby-niveles small { font-weight: 400 }
+.lobby-niveles button[aria-pressed=true] { background: #ffd23f; box-shadow: 0 0 0 3px #2a2140 }
+.sala-jugadores { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; width: 100%; min-height: 58px }
+.sala-vacia { font-size: .9rem; color: #6a5f85; text-align: center }
+.jugador-sala { display: grid; gap: 1px; text-align: left; min-width: 118px; background: #fffaf0; border-radius: 12px; padding: 6px 10px; border-bottom: 5px solid var(--c, #2a2140); box-shadow: 0 2px 0 #2a214022 }
+.jugador-sala b { font-size: .95rem; overflow-wrap: anywhere }
+.jugador-sala small { font-weight: 400; font-size: .78rem; opacity: .75 }
+.jugador-sala .estado { font-size: .72rem; font-weight: 700; color: #1f7a4c }
+.jugador-sala.desconectado { opacity: .55 }
+.jugador-sala.desconectado .estado { color: #a33 }
+#lobby .botones { width: 100% }
+#lobby .botones .principal { flex: 1 1 100% }
+#lobby #cerrar-lobby { padding-inline: 24px }
+#multijugador { background: #0f8f8c; color: #fffaf0 }
+#multijugador:hover { background: #12a3a0 }
+
+body.listo.multijugador:is([data-fase=cuenta], [data-fase=carrera]):not(.pausa) #cuadrantes { display: block }
+body.multijugador:is([data-fase=cuenta], [data-fase=carrera]) #hud,
+body.multijugador:is([data-fase=cuenta], [data-fase=carrera]) #etiquetas,
+body.multijugador #tactiles { display: none !important }
+#cuadrantes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden }
+.cuadrante-hud { position: absolute; box-shadow: inset 0 0 0 2px #2a214077; overflow: hidden }
+.cuadrante-hud .rotulo { position: absolute; left: 10px; top: 10px; display: flex; align-items: baseline; gap: 8px; max-width: calc(100% - 20px); background: #fffaf0e6; border-left: 7px solid var(--c, #ffd23f); border-radius: 12px; padding: 5px 12px; font-size: clamp(.78rem, 1.4vw, 1.1rem); color: #2a2140; box-shadow: 0 2px 0 #2a214022; white-space: nowrap }
+.cuadrante-hud .rotulo b { overflow: hidden; text-overflow: ellipsis }
+.cuadrante-hud .rotulo small { font-weight: 400; opacity: .7 }
+.cuadrante-hud .puesto { background: #2a2140; color: #fffaf0; border-radius: 99px; padding: 1px 9px; font-weight: 800; font-variant-numeric: tabular-nums }
+.cuadrante-hud .tiempo { font-variant-numeric: tabular-nums; font-weight: 700 }
+.cuadrante-hud.ia .rotulo { opacity: .8 }
 @media (max-width: 640px) {
+  .cuadrante-hud .rotulo small { display: none }
+  .cuadrante-hud .rotulo { left: 5px; top: 5px; padding: 3px 8px; gap: 5px; border-left-width: 5px }
   #barra { top: calc(max(10px, env(safe-area-inset-top)) + 66px); width: 82vw }
   #corredores button, #niveles button { min-width: 0; width: 42vw }
   .botones .principal { flex: 1 1 100% }

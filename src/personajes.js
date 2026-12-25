@@ -2,13 +2,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { PERSONAJES } from './personajes-datos.js';
 
-export const PERSONAJES = [
-  { id: 'chispa', nombre: 'Chispa', especie: 'Zorro', color: '#0f8f8c' },
-  { id: 'croki', nombre: 'Croki', especie: 'Rana', color: '#ff8a1f' },
-  { id: 'lumo', nombre: 'Lumo', especie: 'Ajolote', color: '#5fe3c0' },
-  { id: 'tanko', nombre: 'Tanko', especie: 'Rinoceronte', color: '#d92f45' },
-];
+export { PERSONAJES };
 export const ANIMACIONES = ['reposo', 'correr', 'saltar', 'caer', 'golpe', 'victoria', 'conducir'];
 const UNA_VEZ = new Set(['saltar', 'golpe']);
 const loader = new GLTFLoader(), cache = new Map();

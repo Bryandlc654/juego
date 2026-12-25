@@ -8,6 +8,15 @@
 
 Todos los corredores tienen las mismas capacidades: el personaje elegido solo cambia el aspecto.
 
+### Multijugador local
+
+- Se juega en la misma Wi-Fi: la pantalla (laptop, PC o TV) abre el juego con `npm run jugar` (o `npm run dev`) y de 1 a 8 móviles entran como mandos escaneando el QR del lobby o abriendo su dirección. Con un solo móvil conectado se juega contra 7 rivales IA.
+- Cada jugador elige nombre (máximo 14 caracteres) y personaje. Los humanos ocupan la segunda fila, simétricos desde el centro, y la IA completa hasta 8 corredores.
+- Cada humano tiene su propio cuadrante con cámara siguiendo a su personaje y su rótulo (nombre, personaje, puesto y tiempo). En el móvil se ve su puesto, su tiempo, la palanca y el botón **Saltar**.
+- Si un móvil se desconecta a mitad de carrera, la IA controla su corredor (se indica «(IA)») para que la carrera pueda terminar; si vuelve antes del final, recupera el control.
+- Las carreras multijugador no guardan récord. La pantalla puede pausar con Esc/botón; el giro de cámara no se usa en los cuadrantes.
+- En equipos modestos puede añadirse `?calidad=baja` a la URL de la pantalla.
+
 ## Reglas
 
 | Regla | Valor |

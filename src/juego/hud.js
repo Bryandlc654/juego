@@ -1,5 +1,5 @@
 // Interfaz DOM: marcador, barra de avance, cuenta atrás y resultados.
-import { PERSONAJES } from '../personajes.js';
+import { PERSONAJES } from '../personajes-datos.js';
 
 const $ = (id) => document.getElementById(id);
 export const formato = (s) => {
@@ -7,6 +7,7 @@ export const formato = (s) => {
   return `${Math.floor(decimas / 600)}:${((decimas % 600) / 10).toFixed(1).padStart(4, '0')}`;
 };
 const colorDe = (c) => PERSONAJES.find((p) => p.id === c.personaje).color;
+const escapar = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const poner = (el, t) => { if (el.textContent !== t) el.textContent = t; };
 
 export function mejorTiempo(nivel, nuevo) {
@@ -43,7 +44,7 @@ export function crearHud() {
     aviso(texto) { const a = $('aviso'); poner(a, texto); a.hidden = !texto; },
     tabla(carrera) {
       const html = carrera.clasificacion().map((c, i) =>
-        `<tr class="${c.jugador ? 'yo' : ''}"><td>${i + 1}</td><th scope="row"><i style="background:${colorDe(c)}"></i>${c.nombre}</th><td>${c.tiempo === null ? 'en carrera…' : formato(c.tiempo)}</td></tr>`).join('');
+        `<tr class="${c.jugador ? 'yo' : ''}"><td>${i + 1}</td><th scope="row"><i style="background:${colorDe(c)}"></i>${escapar(c.nombre)}</th><td>${c.tiempo === null ? 'en carrera…' : formato(c.tiempo)}</td></tr>`).join('');
       if (html !== filas) $('filas').innerHTML = filas = html;
     },
     sinRecord() { poner($('record'), ''); },

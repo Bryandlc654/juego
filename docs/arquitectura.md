@@ -13,13 +13,16 @@ entrada.js ──► simulacion.js ──► main.js ──► escena, corredore
 
 | Ruta | Contenido |
 |---|---|
-| `index.html`, `visor.html` | Páginas del juego y del visor de personajes |
-| `src/personajes.js` | Carga y anima personajes; lo usan ambas páginas |
+| `index.html`, `visor.html`, `mando.html` | Páginas del juego/anfitrión, del visor y del mando móvil |
+| `src/personajes.js` | Carga y anima personajes (datos en `personajes-datos.js`, sin three) |
 | `src/visor.js` | Visor de personajes |
+| `src/mando.js`, `src/mando.css` | Mando móvil multijugador (palanca, salto, lobby y SSE) |
 | `src/juego/` | El juego |
+| `servidor/servidor.mjs` | Servidor local sin dependencias: estáticos, API JSON, SSE y salas |
 | `herramientas/` | Generador de personajes |
 | `public/personajes/` | Modelos `.glb`; en `ligero/`, los de los rivales |
-| `pruebas/` | Pruebas automáticas |
+| `pruebas/` | Pruebas automáticas (Node) |
+| `e2e/` | Prueba E2E real con navegador headless por CDP |
 
 ## Módulos de simulación (sin three.js ni DOM)
 
@@ -30,7 +33,7 @@ entrada.js ──► simulacion.js ──► main.js ──► escena, corredore
 | `nivel1.js`, `nivel2.js` | Recorrido, obstáculos, dificultad y ruta de la IA |
 | `niveles.js` | Registro de niveles |
 | `ia.js` | Decisiones de los rivales |
-| `simulacion.js` | Carrera completa: corredores, tiempos y clasificación |
+| `simulacion.js` | Carrera completa: corredores, tiempos y clasificación; acepta `jugadores` para multijugador local y `darControlIA()` |
 | `colocar-etiquetas.js` | Cálculo de la posición de los nombres |
 
 ## Módulos de presentación
@@ -46,6 +49,7 @@ entrada.js ──► simulacion.js ──► main.js ──► escena, corredore
 | `camara.js` | Cámara en tercera persona |
 | `transparencia.js` | Atenúa lo que tapa al jugador |
 | `etiquetas.js`, `hud.js`, `estilo.css` | Nombres, marcador y resultados |
+| `qr.js` | Matriz y dibujo del código QR del lobby (`qrcode-generator`) |
 | `entrada.js` | Teclado, mouse y táctil |
 | `sonido.js`, `confeti.js` | Efectos |
 
@@ -87,9 +91,20 @@ Cada rival decide entre unas 5 y 12 veces por segundo. Prueba varias direcciones
 
 El azar usa una semilla: la misma semilla, con las mismas entradas, produce la misma carrera.
 
+## Multijugador local
+
+El anfitrión (pantalla) y los móviles hablan con `servidor/servidor.mjs` por HTTP y SSE:
+los móviles envían `POST /api/mando`, el servidor manda instantáneas `entrada` (~30 Hz) al anfitrión,
+y el anfitrión publica el `estado` de la carrera (`cuenta`, `carrera`, `resultados`, `lobby`) para los móviles.
+`main.js` crea una cámara por humano y dibuja cada cuadrante con `setViewport`/`setScissor` sobre el mismo
+`WebGLRenderer`; la sombra se renderiza una sola vez por fotograma. Si un móvil se desconecta, su corredor
+pasa a la IA (`darControlIA`) y vuelve al humano si reconecta. Detalles completos en
+[multijugador.md](multijugador.md).
+
 ## Rendimiento
 
-- El jugador usa el modelo normal (32.000 a 42.000 triángulos) y los rivales el ligero (unos 8.000 a 10.000).
+- El jugador usa el modelo normal (32.000 a 42.000 triángulos) y los rivales el ligero (unos 8.000 a 10.000); en multijugador todos los humanos usan el normal.
 - El decorado repetido usa `InstancedMesh`.
-- Solo hay una luz con sombra, que sigue al jugador, y la densidad de píxeles se limita a 2.
+- Solo hay una luz con sombra, que sigue al jugador (o al centro de los humanos en multijugador), y la densidad de píxeles se limita a 2.
+- Con `?calidad=baja` se desactiva el antialias y la sombra baja a 512×512 y a densidad 1.
 - Al cambiar de nivel se liberan las geometrías y los materiales del anterior.

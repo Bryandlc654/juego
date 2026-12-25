@@ -19,10 +19,13 @@ La habilidad de los rivales se calcula en `simulacion.js` (`0.35 + 0.65 * azar()
 | `?auto=1` | La IA conduce al jugador y la carrera empieza sola |
 | `?t=30` | Adelanta la carrera a ese segundo; necesita `auto` |
 | `?semilla=5` | Repite una carrera concreta; necesita `auto` |
+| `?calidad=baja` | Menos carga gráfica: sin antialias, sombra 512 y densidad de píxeles 1 (útil en TV/equipos modestos) |
+| `?sala=nombre` | Sala multijugador distinta de `patatrote` (también en la URL del móvil) |
 
 Se combinan: `/?nivel=2&auto=1&t=20`. Con `auto` o con un `tramo` mayor que 1 no se guardan récords.
 
-En la consola, `window.__juego` muestra la fase, el nivel, el tiempo, los corredores y el uso de memoria gráfica.
+En la consola, `window.__juego` muestra la fase, el nivel, el tiempo, los corredores, el uso de memoria gráfica
+y, en multijugador, `modo`, `camaras`, `cuadrantes`, `sala` y `entradas`.
 
 El visor acepta `?p=lumo`, `?anim=correr`, `?todos=1`, `?giro=90` y `?t=0.3` (congela la animación).
 
@@ -98,21 +101,35 @@ Animaciones: `reposo`, `correr`, `saltar`, `caer`, `golpe`, `victoria` y `conduc
 | Archivo de `pruebas/` | Qué comprueba |
 |---|---|
 | `fisica.test.js` | Salto, plataformas, paredes, golpes y reaparición |
-| `carrera.test.js` | Tramos del nivel 1 superables y carreras repetibles |
+| `carrera.test.js` | Tramos del nivel 1 superables, carreras repetibles y normalización de `tramo` |
 | `carrera-semillas.test.js` | 14 carreras completas del nivel 1 |
 | `nivel1-regresion.test.js` | Tiempos exactos del nivel 1 |
 | `nivel2.test.js` | Mecánicas propias del nivel 2 |
 | `nivel2-carreras.test.js` | Tramos superables y 12 carreras completas del nivel 2 |
 | `justicia.test.js` | Las cuatro reglas de justicia |
 | `etiquetas.test.js` | Los nombres no se enciman |
+| `hud.test.js` | Formato de tiempos |
+| `qr.test.js` | El QR se decodifica al enlace del mando |
+| `multijugador.test.js` | Varios humanos con mandos independientes, determinismo, control IA y modo individual intacto |
+| `servidor.test.js` | Estáticos, API, SSE, aforo, bloqueo en carrera, mandos, salto retenido, desconexión y reconexión |
 
 Para ejecutar solo un archivo: `node --test pruebas/fisica.test.js`.
 
-Las pruebas no cubren gráficos, sonido ni controles táctiles: eso hay que revisarlo jugando.
+`npm run e2e` compila y ejecuta una prueba de navegador real (Edge/Chrome headless por CDP, sin dependencias npm):
+un anfitrión y cuatro móviles en navegadores/perfiles separados juegan una carrera en el tramo Meta, cubriendo
+lobby, edición de nombre/personaje, 4 cuadrantes/cámaras, táctil real (palanca/salto), resultados, vuelta al lobby,
+desconexión a IA, reconexión y regresión del modo individual. Necesita tener Edge o Chrome instalado
+(o `NAVEGADOR=/ruta`); si no hay GPU, `E2E_SWIFTSHADER=1`.
+
+Las pruebas automáticas no cubren sonido ni el rendimiento en teléfonos físicos: eso hay que revisarlo jugando.
 
 ## Publicar
 
 1. Ejecuta `npm run build`.
-2. Sube el **contenido** de `dist/` a cualquier alojamiento de archivos estáticos. No necesita servidor ni base de datos.
+2. **Solo modo individual:** sube el contenido de `dist/` a cualquier alojamiento de archivos estáticos.
+3. **Con multijugador local:** en el equipo anfitrión ejecuta `npm run servidor` (o `npm run jugar`) y abre la
+   dirección que indique; los móviles deben estar en la misma Wi-Fi y poder alcanzar el puerto 3000.
+   Puedes cambiar el puerto con la variable de entorno `PORT`. En desarrollo, `npm run dev` ya incluye la API
+   multijugador en el mismo puerto de Vite (5173) gracias a un plugin de `vite.config.js`.
 
-Si el juego va en una subcarpeta, como `midominio.com/patatrote/`, compila con `npm run build -- --base=/patatrote/`. Abrir `dist/index.html` con doble clic no funciona; para verlo antes de publicar, usa `npx vite preview`.
+Si el juego va en una subcarpeta, como `midominio.com/patatrote/`, compila con `npm run build -- --base=/patatrote/`. Abrir `dist/index.html` con doble clic no funciona; para verlo antes de publicar, usa `npx vite preview` (solo individual) o `npm run servidor`.

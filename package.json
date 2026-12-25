@@ -7,12 +7,18 @@
     "build": "vite build",
     "personajes": "node herramientas/generar-personajes.mjs",
     "personajes:ligero": "node herramientas/generar-personajes.mjs --ligero",
-    "test": "node --test"
+    "servidor": "node servidor/servidor.mjs",
+    "jugar": "npm run build && node servidor/servidor.mjs",
+    "test": "node --test",
+    "e2e": "npm run build && node e2e/e2e.mjs"
   },
   "dependencies": {
+    "qrcode-generator": "^2.0.4",
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
     "vite": "^8.4.6"
   }
 }

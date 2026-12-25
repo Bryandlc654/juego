@@ -16,12 +16,15 @@
     <div id="niveles" role="group" aria-label="Elige nivel"></div>
     <div id="corredores" role="group" aria-label="Elige corredor"></div>
     <button id="correr" class="principal">Correr</button>
+    <button id="multijugador" hidden>Jugar con móviles</button>
+    <p id="aviso-multi" class="ayuda" hidden>Para jugar con móviles por Wi-Fi ejecuta <code>npm run dev</code> o <code>npm run jugar</code> y abre la dirección que muestra la terminal.</p>
     <p class="ayuda teclado">WASD o flechas para moverte · Espacio salta · arrastra para girar la cámara · R punto de control · Esc pausa · M sonido</p>
     <p class="ayuda dedos">Palanca para moverte · botón para saltar · arrastra la pantalla para girar la cámara</p>
   </div>
 </section>
 
 <div id="etiquetas" aria-hidden="true"></div>
+<div id="cuadrantes" aria-hidden="true"></div>
 <div id="hud">
   <div class="marcador" id="marcador"><b id="posicion">8/8</b><span id="tiempo">0:00.0</span></div>
   <div id="barra" aria-hidden="true"></div>
@@ -35,6 +38,28 @@
   <div id="palanca" role="group" aria-label="Palanca de movimiento"><i></i></div>
   <button id="salto">Saltar</button>
 </div>
+
+<section id="lobby" class="tarjeta" aria-label="Sala multijugador">
+  <h2>Multijugador</h2>
+  <div id="lobby-niveles" class="lobby-niveles" role="group" aria-label="Elige nivel"></div>
+  <div id="lobby-acceso" class="lobby-acceso">
+    <div class="qr-caja">
+      <canvas id="lobby-qr" width="512" height="512" role="img" aria-label="Código QR para abrir el mando en el móvil"></canvas>
+    </div>
+    <div class="qr-datos">
+      <p class="lobby-nota">Escanea el QR con la cámara del móvil (misma Wi-Fi) o abre esta dirección:</p>
+      <div id="lobby-ips" class="lobby-ips" role="group" aria-label="Elige dirección de red" hidden></div>
+      <p id="lobby-url" class="lobby-url"></p>
+      <p id="lobby-estado" class="lobby-nota" role="status"></p>
+    </div>
+  </div>
+  <div id="sala-jugadores" class="sala-jugadores" aria-live="polite"></div>
+  <p id="lobby-max" class="lobby-nota"></p>
+  <div class="botones">
+    <button id="iniciar-multi" class="principal" disabled>Iniciar carrera</button>
+    <button id="cerrar-lobby">Volver</button>
+  </div>
+</section>
 
 <section id="pausa" class="tarjeta" aria-label="Pausa">
   <h2>Pausa</h2>

@@ -1,0 +1,64 @@
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: pan-y }
+body { font-family: "Trebuchet MS", system-ui, sans-serif; color: #2a2140; background: #f6e7c8; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+[hidden] { display: none !important }
+/* Las pantallas de lobby pueden desplazarse en vertical si no caben (móvil en horizontal),
+   pero sin zoom por pinza ni doble toque. La pantalla de juego bloquea cualquier gesto. */
+.pantalla { height: 100vh; height: 100dvh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); }
+#entrada *, #sala * { touch-action: pan-y }
+#entrada header, #sala header { margin-top: auto }
+#entrada .panel, #sala .panel { margin-bottom: auto }
+#juego, #juego * { touch-action: none }
+header { text-align: center }
+h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1; letter-spacing: -.03em; text-shadow: 0 3px 0 #fffaf0 }
+.sub { font-size: 1rem; font-weight: 700; margin-top: 6px; color: #4a3f63 }
+.panel { width: min(100%, 420px); display: grid; gap: 12px; background: #fffaf0f2; border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px #2a214026 }
+label, .etiqueta { font-weight: 700; font-size: .95rem }
+input { font: inherit; font-weight: 700; font-size: 1.1rem; color: inherit; background: #fff; border: 3px solid #2a214022; border-radius: 12px; padding: 12px 14px; min-height: 50px; width: 100% }
+input:focus { outline: none; border-color: #2a2140 }
+.personajes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px }
+.personaje { font: inherit; font-weight: 700; color: inherit; cursor: pointer; display: grid; gap: 1px; justify-items: start; text-align: left; background: #fffaf0; border: 0; border-bottom: 6px solid var(--c); border-radius: 12px; padding: 9px 12px; min-height: 54px; box-shadow: 0 3px 0 #2a214033 }
+.personaje small { font-weight: 400; font-size: .8rem; opacity: .75 }
+.personaje[aria-pressed=true] { background: #2a2140; color: #fffaf0; box-shadow: 0 0 0 3px var(--c) }
+.principal, .secundario { font: inherit; font-weight: 800; cursor: pointer; border: 0; border-radius: 14px; min-height: 54px; padding: 12px 20px; font-size: 1.15rem; width: 100% }
+.principal { background: #2a2140; color: #fffaf0 }
+.principal:disabled { opacity: .55 }
+.secundario { background: #f0dfbd; color: #2a2140; font-size: 1rem; min-height: 46px }
+.mensaje { font-weight: 700; font-size: .95rem; min-height: 1.2em; text-align: center; color: #4a3f63 }
+.sala-lista { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
+.sala-lista span { background: #fff; border-left: 5px solid var(--c, #2a2140); border-radius: 8px; padding: 4px 8px; font-size: .85rem; font-weight: 700 }
+.sala-lista span.yo { background: #ffd23f }
+.sala-lista span.desconectado { opacity: .45; text-decoration: line-through }
+
+/* Controles de juego */
+#juego { justify-content: space-between; overflow: hidden; padding: 0; background: #2a2140; color: #fffaf0 }
+.marcador-mando { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 14px 8px; font-weight: 800; font-size: 1rem; background: #1d1730; border-bottom: 4px solid var(--c, #ffd23f) }
+#juego-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#juego-puesto { background: #ffd23f; color: #2a2140; border-radius: 99px; padding: 3px 10px; white-space: nowrap }
+#juego-tiempo { font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right }
+.aviso-mando { flex: 1; display: grid; place-items: center; text-align: center; padding: 20px; font-size: clamp(1.9rem, 10vw, 3rem); font-weight: 900; line-height: 1.15; color: #ffd23f; text-shadow: 0 3px 0 #1d1730 }
+.zona-control { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 0 max(20px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-right)); flex: 1; align-items: flex-end }
+.joystick { width: 136px; height: 136px; border-radius: 50%; background: #fffaf022; border: 3px solid #fffaf055; display: grid; place-items: center; touch-action: none; flex: none }
+.joystick > div { width: 62px; height: 62px; border-radius: 50%; background: #ffd23f; box-shadow: 0 4px 0 #00000040; pointer-events: none }
+.saltar { width: 108px; height: 108px; border-radius: 50%; border: 3px solid #1d1730; background: #ff7a6b; color: #2a2140; font: inherit; font-weight: 900; font-size: 1.05rem; box-shadow: 0 4px 0 #00000040; touch-action: none; cursor: pointer; flex: none; align-self: flex-end }
+.saltar:active { transform: translateY(3px); box-shadow: 0 1px 0 #00000040 }
+.joystick.inactivo, .saltar.inactivo { opacity: .35; pointer-events: none }
+
+/* Móvil en horizontal o pantallas bajas: lobby compacto (y scroll si aún así no cabe) */
+@media (max-height: 520px) {
+  .pantalla { gap: 8px; padding: max(8px, env(safe-area-inset-top)) 14px max(8px, env(safe-area-inset-bottom)) }
+  header h1 { font-size: 1.9rem }
+  .sub { font-size: .85rem; margin-top: 2px }
+  .panel { padding: 10px 14px; gap: 6px }
+  label, .etiqueta { font-size: .85rem }
+  input { padding: 8px 12px; min-height: 44px; font-size: 1rem }
+  .personaje { min-height: 46px; padding: 6px 10px }
+  .principal { min-height: 46px; font-size: 1.05rem; padding: 8px 16px }
+  .secundario { min-height: 40px; font-size: .95rem }
+  .mensaje { font-size: .85rem }
+  .sala-lista span { font-size: .78rem }
+  .joystick { width: 122px; height: 122px }
+  .joystick > div { width: 56px; height: 56px }
+  .saltar { width: 98px; height: 98px; font-size: 1rem }
+}

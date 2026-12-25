@@ -54,20 +54,27 @@ export function crearTapables(raices) {
       if (m.isMesh) lista.push({ caja: new THREE.Box3().setFromObject(m), a: atenuable(m) });
     });
   }
+  const tapada = (e, camara, jugador) => {
+    if (e.caja.distanceToPoint(camara) < 0.8) return true;
+    for (const altura of [0.5, 1.4]) {
+      fin.copy(jugador); fin.y += altura;
+      const largo = dir.copy(fin).sub(camara).length();
+      rayo.set(camara, dir.divideScalar(largo));
+      if (rayo.intersectBox(e.caja, punto) && punto.distanceTo(camara) < largo - 0.7) return true;
+    }
+    return false;
+  };
+  const actualizarMulti = (vistas, dt) => {
+    for (const e of lista) {
+      let tapa = false;
+      for (const v of vistas) if (tapada(e, v.camara, v.jugador)) { tapa = true; break; }
+      e.a.fundir(tapa ? 0.2 : 1, dt);
+    }
+  };
   return {
-    actualizar(camara, jugador, dt) {
-      for (const e of lista) {
-        let tapa = e.caja.distanceToPoint(camara) < 0.8;
-        for (const altura of [0.5, 1.4]) {
-          if (tapa) break;
-          fin.copy(jugador); fin.y += altura;
-          const largo = dir.copy(fin).sub(camara).length();
-          rayo.set(camara, dir.divideScalar(largo));
-          tapa = !!rayo.intersectBox(e.caja, punto) && punto.distanceTo(camara) < largo - 0.7;
-        }
-        e.a.fundir(tapa ? 0.2 : 1, dt);
-      }
-    },
+    actualizar(camara, jugador, dt) { actualizarMulti([{ camara, jugador }], dt); },
+    /** Varias cámaras a la vez (cuadrantes multijugador). */
+    actualizarMulti,
     liberar() { for (const e of lista) e.a.liberar(); },
   };
 }

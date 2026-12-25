@@ -1,0 +1,18 @@
+{
+  "name": "juego-carrera",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "personajes": "node herramientas/generar-personajes.mjs",
+    "personajes:ligero": "node herramientas/generar-personajes.mjs --ligero",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

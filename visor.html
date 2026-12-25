@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patatrote · Visor de corredores</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { height: 100dvh; overflow: hidden; font-family: "Trebuchet MS", system-ui, sans-serif; color: #2a2140; background: #f6e7c8 }
+  canvas { position: fixed; inset: 0; display: block; touch-action: none }
+  .ficha { position: fixed; left: clamp(16px, 4vw, 56px); top: clamp(16px, 5vh, 48px); pointer-events: none }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: .95; letter-spacing: -.03em }
+  .ficha p { font-size: 1.15rem; margin-top: 6px }
+  .panel { position: fixed; inset: auto 0 0; padding: 16px; display: grid; gap: 10px; justify-items: center }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+  button { font: inherit; font-weight: 700; color: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 14px; background: #fffaf0; min-height: 44px }
+  button:hover { background: #fff }
+  button[aria-pressed=true] { background: #2a2140; color: #fffaf0 }
+  button:focus-visible { outline: 3px solid #2a2140; outline-offset: 2px }
+  .corredores button { border-bottom: 5px solid var(--c); font-size: 1.05rem }
+</style>
+</head>
+<body>
+<div class="ficha"><h1 id="nombre"></h1><p id="especie"></p></div>
+<div class="panel">
+  <div class="fila" id="anims" aria-label="Animaciones"></div>
+  <div class="fila corredores" id="corredores" aria-label="Corredores"></div>
+</div>
+<script type="module" src="/src/visor.js"></script>
+</body>
+</html>

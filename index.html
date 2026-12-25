@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patatrote</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/juego/estilo.css">
+</head>
+<body data-fase="cargando">
+<p id="cargando" role="status">Poniendo la mesa…</p>
+
+<section id="titulo" aria-label="Inicio">
+  <header><h1>Patatrote</h1><p id="subtitulo">Nivel 1 · El Desayuno</p></header>
+  <div class="pie">
+    <div id="niveles" role="group" aria-label="Elige nivel"></div>
+    <div id="corredores" role="group" aria-label="Elige corredor"></div>
+    <button id="correr" class="principal">Correr</button>
+    <p class="ayuda teclado">WASD o flechas para moverte · Espacio salta · arrastra para girar la cámara · R punto de control · Esc pausa · M sonido</p>
+    <p class="ayuda dedos">Palanca para moverte · botón para saltar · arrastra la pantalla para girar la cámara</p>
+  </div>
+</section>
+
+<div id="etiquetas" aria-hidden="true"></div>
+<div id="hud">
+  <div class="marcador" id="marcador"><b id="posicion">8/8</b><span id="tiempo">0:00.0</span></div>
+  <div id="barra" aria-hidden="true"></div>
+</div>
+<div class="utiles" id="utiles">
+  <button id="pausar" aria-label="Pausa">⏸</button>
+  <button id="sonido" aria-label="Silenciar sonido">🔊</button>
+</div>
+<div id="aviso" role="status" hidden></div>
+<div id="tactiles">
+  <div id="palanca" aria-label="Palanca de movimiento"><i></i></div>
+  <button id="salto">Saltar</button>
+</div>
+
+<section id="pausa" class="tarjeta" aria-label="Pausa">
+  <h2>Pausa</h2>
+  <button id="seguir" class="principal">Seguir</button>
+  <button id="salir">Salir al inicio</button>
+</section>
+
+<section id="resultados" class="tarjeta" aria-label="Resultados">
+  <h2>Resultados</h2>
+  <table><thead><tr><th scope="col">Pos.</th><th scope="col">Corredor</th><th scope="col">Tiempo</th></tr></thead><tbody id="filas"></tbody></table>
+  <p id="record"></p>
+  <div class="botones"><button id="siguiente" class="principal" hidden>Siguiente nivel</button><button id="otra" class="principal">Otra vez</button><button id="cambiar">Cambiar corredor</button></div>
+</section>
+
+<script type="module" src="/src/juego/main.js"></script>
+</body>
+</html>

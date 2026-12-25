@@ -2,7 +2,10 @@
 import { PERSONAJES } from '../personajes.js';
 
 const $ = (id) => document.getElementById(id);
-export const formato = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+export const formato = (s) => {
+  const decimas = Math.round(Math.max(0, s) * 10);
+  return `${Math.floor(decimas / 600)}:${((decimas % 600) / 10).toFixed(1).padStart(4, '0')}`;
+};
 const colorDe = (c) => PERSONAJES.find((p) => p.id === c.personaje).color;
 const poner = (el, t) => { if (el.textContent !== t) el.textContent = t; };
 

@@ -18,11 +18,21 @@ import { sonar, activar, silenciar, silenciado } from './sonido.js';
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
-const AUTO = q.has('auto'), T_INICIAL = Math.max(0, +q.get('t') || 0), TRAMO = +q.get('tramo') || 1;
+const AUTO = q.has('auto'), T_INICIAL = Math.max(0, +q.get('t') || 0);
+const TRAMO = Math.max(1, Math.floor(+q.get('tramo') || 1));
 const Z_TITULO = 4;
 let nivel = NIVELES[q.get('nivel')] ? +q.get('nivel') : 1;
 
-const render = new THREE.WebGLRenderer({ antialias: true });
+let render;
+try {
+  render = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  console.error(e);
+  $('cargando').textContent = 'No se pudo iniciar el juego. Tu navegador necesita WebGL.';
+  throw e;
+}
+render.domElement.setAttribute('aria-label', 'Escena 3D de la carrera');
+render.domElement.setAttribute('role', 'img');
 render.setPixelRatio(Math.min(devicePixelRatio, 2));
 render.shadowMap.enabled = true;
 render.toneMapping = THREE.NeutralToneMapping;
@@ -112,19 +122,28 @@ for (const p of PERSONAJES) {
 
 // ---------- Carrera ----------
 async function empezar({ cuenta = 3.6 } = {}) {
-  if (preparando) return;
+  if (preparando) return false;
   preparando = true;
-  const nueva = crearCarrera({ semilla: semilla++, personaje: elegido, auto: AUTO, tramo: TRAMO, cuenta, nivel });
-  const nuevos = await Promise.all(nueva.corredores.map(crearCorredor));
-  quitarCorredores();
-  carrera = nueva; dibujados = nuevos;
-  etiquetas.crear(carrera.corredores);
-  dibujados.forEach((d) => escena.add(d.grupo));
-  vitrina.visible = false; pausa = false; acumulado = 0; tFin = 0; ultimaCuenta = 0;
-  confeti.parar(); entrada.limpiar(); vista.reiniciar(); hud.preparar(carrera.corredores); hud.aviso('');
-  pantalla(cuenta ? 'cuenta' : 'carrera');
-  document.activeElement?.blur();
-  preparando = false;
+  try {
+    const nueva = crearCarrera({ semilla: semilla++, personaje: elegido, auto: AUTO, tramo: TRAMO, cuenta, nivel });
+    const nuevos = await Promise.all(nueva.corredores.map(crearCorredor));
+    quitarCorredores();
+    carrera = nueva; dibujados = nuevos;
+    etiquetas.crear(carrera.corredores);
+    dibujados.forEach((d) => escena.add(d.grupo));
+    vitrina.visible = false; pausa = false; acumulado = 0; tFin = 0; ultimaCuenta = 0;
+    confeti.parar(); entrada.limpiar(); vista.reiniciar(); hud.preparar(carrera.corredores); hud.aviso('');
+    pantalla(cuenta ? 'cuenta' : 'carrera');
+    document.activeElement?.blur();
+    return true;
+  } catch (e) {
+    console.error(e);
+    if (document.body.classList.contains('listo')) hud.aviso('No se pudo cargar la carrera. Recarga la página.');
+    else $('cargando').textContent = 'No se pudo cargar el juego. Recarga la página.';
+    return false;
+  } finally {
+    preparando = false;
+  }
 }
 function quitarCorredores() {
   dibujados.forEach((d) => { escena.remove(d.grupo); d.liberar(); });
@@ -182,13 +201,17 @@ function alPunto() {
 }
 
 const botonSonido = $('sonido');
-function alSilenciar() {
-  const m = silenciar();
+function pintarSonido() {
+  const m = silenciado();
   botonSonido.textContent = m ? '🔇' : '🔊';
+  botonSonido.setAttribute('aria-label', m ? 'Activar sonido' : 'Silenciar sonido');
   botonSonido.setAttribute('aria-pressed', m);
 }
-botonSonido.textContent = silenciado() ? '🔇' : '🔊';
-botonSonido.setAttribute('aria-pressed', silenciado());
+function alSilenciar() {
+  silenciar();
+  pintarSonido();
+}
+pintarSonido();
 botonSonido.onclick = () => { activar(); alSilenciar(); botonSonido.blur(); };
 
 const entrada = crearEntrada({
@@ -280,7 +303,7 @@ async function arrancar() {
   cargarNivel(nivel);
   await montarVitrina();
   if (AUTO) {
-    await empezar({ cuenta: 0 });
+    if (!(await empezar({ cuenta: 0 }))) return;
     if (T_INICIAL) { // avance de golpe antes del primer dibujo
       while (carrera.t < T_INICIAL) avanzar();
     }

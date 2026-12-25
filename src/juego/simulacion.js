@@ -20,7 +20,8 @@ export function crearAzar(semilla) {
 export function crearCarrera({ semilla = 1, personaje = 'chispa', auto = false, tramo = 1, cuenta = 0, nivel = 1, torpe = false } = {}) {
   const N = NIVELES[nivel] ?? NIVELES[1], { tramos: TRAMOS, metaZ: META_Z } = N;
   const azar = crearAzar(semilla), mundo = N.crear(), ensayo = N.crear();
-  const inicio = Math.max(0, Math.min(TRAMOS.length - 1, tramo - 1));
+  const tramoNum = Number.isFinite(+tramo) ? Math.floor(+tramo) : 1;
+  const inicio = Math.max(0, Math.min(TRAMOS.length - 1, tramoNum - 1));
   const puestos = [];
   for (const z of [2.6, 0]) for (const x of [-3.6, -1.2, 1.2, 3.6]) puestos.push({ x, z });
   const orden = [5, 0, 1, 2, 3, 4, 6, 7]; // el jugador sale en la segunda fila

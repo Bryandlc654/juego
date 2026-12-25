@@ -16,7 +16,13 @@ const loader = new GLTFLoader(), cache = new Map();
 /** Cada llamada devuelve una copia independiente (sirve para varios corredores iguales). */
 export async function crearPersonaje(id, { ligero = false } = {}) {
   const ruta = `${import.meta.env.BASE_URL}personajes/${ligero ? 'ligero/' : ''}${id}.glb`;
-  if (!cache.has(ruta)) cache.set(ruta, loader.loadAsync(ruta));
+  if (!cache.has(ruta)) {
+    const carga = loader.loadAsync(ruta).catch((e) => {
+      if (cache.get(ruta) === carga) cache.delete(ruta);
+      throw e;
+    });
+    cache.set(ruta, carga);
+  }
   const gltf = await cache.get(ruta), objeto = clone(gltf.scene);
   objeto.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
   const mixer = new THREE.AnimationMixer(objeto);

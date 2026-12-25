@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mat, malla, lienzo } from './materiales.js';
 import { cartel } from './escena.js';
-import { META_Z, TRAMOS, AGUAS, POMPA, CHORRO, ANCHO } from './nivel2.js';
+import { META_Z, TRAMOS, AGUAS, POMPA, ANCHO } from './nivel2.js';
 
 const TURQUESA = '#2fb6b3', CORAL = '#ff7a6b', AMARILLO = '#ffd23f', BLANCO = '#fbfdfd';
 

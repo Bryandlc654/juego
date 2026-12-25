@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crearCarrera } from '../src/juego/simulacion.js';
+import { POMPA } from '../src/juego/nivel2.js';
 
 const correr = (k, limite = 200) => { while (!k.terminada() && k.t < limite) k.paso(); return k; };
 
@@ -10,7 +11,7 @@ test('nivel 2 con 12 semillas: todos llegan (<200 s) y gana entre 50 y 110 s', (
     const k = crearCarrera({ semilla, auto: true, nivel: 2 });
     while (!k.terminada() && k.t < 200) {
       k.paso();
-      pompas += k.mundo.solidos.filter((s) => s.clase === 'pompa' && s.ausente > 0 && s.ausente > 3 - 1 / 60).length;
+      pompas += k.mundo.solidos.filter((s) => s.clase === 'pompa' && s.ausente > 0 && s.ausente > POMPA.vuelve - 1 / 60).length;
     }
     const sinLlegar = k.corredores.filter((c) => c.tiempo === null).map((c) => `${c.nombre} z=${c.z.toFixed(1)}`);
     assert.deepEqual(sinLlegar, [], `semilla ${semilla}`);

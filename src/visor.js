@@ -36,7 +36,7 @@ camara.position.set(0, 1.35, Math.max(todos ? 6 : 4.9, (todos ? 10 : 3.4) / cama
 
 let vivos = [], anim = ANIMACIONES.includes(q.get('anim')) ? q.get('anim') : 'reposo', pedido = 0;
 async function mostrar(ids) {
-  const n = ++pedido, nuevos = await Promise.all(ids.map(crearPersonaje));
+  const n = ++pedido, nuevos = await Promise.all(ids.map((id) => crearPersonaje(id)));
   if (n !== pedido) return;
   vivos.forEach((v) => escena.remove(v.objeto)); vivos = nuevos;
   vivos.forEach((v, i) => {

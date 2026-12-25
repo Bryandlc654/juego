@@ -43,6 +43,13 @@ test('el jugador manual se mueve solo con su mando y los rivales usan la misma f
   assert.ok(Math.abs(k.jugador.x - -1.2) < 1.5 && k.jugador.z < 4);
 });
 
+test('un tramo no entero o fuera de rango se normaliza sin fallar', () => {
+  const decimal = crearCarrera({ semilla: 1, auto: true, tramo: 2.9 });
+  assert.ok(decimal.corredores.every((c) => c.z >= TRAMOS[1].z - 1.1 && c.z <= TRAMOS[1].z + 1.7), 'empieza en el tramo 2');
+  const enorme = crearCarrera({ semilla: 1, auto: true, tramo: 99 });
+  assert.ok(enorme.corredores.every((c) => c.z >= TRAMOS.at(-1).z - 1.1), 'se limita al último tramo');
+});
+
 test('los obstáculos son función pura del tiempo', () => {
   const a = crearMundo(), b = crearMundo();
   for (let t = 0; t < 30; t += DT) a.actualizar(t);

@@ -55,7 +55,7 @@ test('quedarse demasiado en un barco acaba en el agua y se reaparece', () => {
   assert.equal(c.z, TRAMOS[2].z);
 });
 
-test('la pompa revienta ~0.8 s después de pisarla y reaparece a los ~3 s', () => {
+test('la pompa revienta ~0.65 s después de pisarla y reaparece a los ~3 s', () => {
   const m = crearMundo(), s = sobre(m, 'pompa');
   const c = crearCuerpo(s.x, 0, s.z);
   c.tramo = 4;

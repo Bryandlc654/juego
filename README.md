@@ -34,7 +34,7 @@ Abre la dirección que aparezca en la terminal, normalmente http://localhost:517
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Versión para publicar, en `dist/` |
-| `npm test` | Todas las pruebas (menos de un minuto) |
+| `npm test` | Todas las pruebas (alrededor de un minuto) |
 | `npm run personajes` | Regenera los modelos `.glb` normales |
 | `npm run personajes:ligero` | Regenera los modelos ligeros de los rivales |
 

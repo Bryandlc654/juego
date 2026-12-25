@@ -23,7 +23,7 @@ export const DIFICULTAD = {
   cepillos: { factor: 1.35 },
 };
 export const BARCO = DIFICULTAD.barco;
-export const POMPA = Object.assign(DIFICULTAD.pompa, { columnas: [-4, -1.1] });
+export const POMPA = { ...DIFICULTAD.pompa, columnas: [-4, -1.1] };
 export const CHORRO = DIFICULTAD.chorro;
 /** Barreras de jabón de la pasarela segura: [x, z]. */
 export const BARRERAS = [[2.55, 228], [4.35, 236], [2.55, 244], [4.35, 252], [2.55, 260]];

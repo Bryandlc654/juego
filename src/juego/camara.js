@@ -30,7 +30,7 @@ export function crearCamara() {
         if (techo > cabeza) falta = Math.max(falta, cabeza + (techo - cabeza) / f - camara.position.y);
       }
       falta = Math.min(falta, 7);
-      extra = lista && extra ? extra + (falta - extra) * (1 - Math.exp(-dt * (falta > extra ? 6 : 1.8))) : falta * (1 - Math.exp(-dt * 6));
+      extra = extra ? extra + (falta - extra) * (1 - Math.exp(-dt * (falta > extra ? 6 : 1.8))) : falta * (1 - Math.exp(-dt * 6));
       if (extra < 0.005) extra = 0;
       camara.position.y += extra;
       mirar.set(foco.x + Math.sin(yaw) * 2.5, foco.y + 1.1, foco.z + Math.cos(yaw) * 2.5);

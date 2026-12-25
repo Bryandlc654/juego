@@ -33,7 +33,7 @@ export async function crearCorredor(c) {
       yaw += Math.atan2(Math.sin(meta - yaw), Math.cos(meta - yaw)) * Math.min(1, dt * 14);
       p.objeto.rotation.y = yaw;
       const sig = c.aturdido > 0 ? 'golpe' : c.penal > 0 ? 'reposo'
-        : !c.suelo && c.coyote <= 0 ? (c.vy > -5 && anim === 'saltar' || c.vy > 0 ? 'saltar' : 'caer')
+        : !c.suelo ? ((c.vy > -5 && anim === 'saltar') || c.vy > 0 ? 'saltar' : 'caer')
           : v > 1.2 ? 'correr' : c.tiempo !== null ? 'victoria' : 'reposo';
       if (sig !== anim) { anim = sig; p.animar(sig, 0.12); }
       p.mixer.timeScale = anim === 'correr' ? Math.max(0.6, Math.min(1.15, v / VEL)) : 1;
